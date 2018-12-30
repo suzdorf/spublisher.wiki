@@ -1,0 +1,215 @@
+### IIS management build step
+
+IIS management build step allows you to create an application tree in IIS. The configuration below would deploy a web site with two applications withing "FileServer" and "Api". And also two virutal directories within "FileServer".
+
+```
+
+{
+  "BuildSteps": [
+    {
+      "Name": "A Site with two applications within will be created",
+      "Type": "iis",
+      "Applications": [
+        {
+          "Name": "site",
+          "Path": "C:\\sitesrc",
+          "Applications": [
+            {
+              "Name": "api",
+              "Path": "..\\ApiSrc"
+            },
+            {
+              "Name": "files",
+              "Path": "..\\FileServerSrc",
+              "Applications": [
+                {
+                  "Name": "images",
+                  "Path": "..\\ImagesFolder",
+                  "IsVirtualDirectory": true
+                },
+                {
+                  "Name": "videos",
+                  "Path": "..\\VideosFolder",
+                  "IsVirtualDirectory": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Applications would be available by the urls:
+
+```
+
+http:\\site
+http:\\site\api
+http:\\site\files
+http:\\site\files\images
+http:\\site\files\videos
+
+```
+- **"Name"** parameter
+
+In this parameter you provide an application name which will be used as an application name and its url binding.
+
+```
+
+{
+  "BuildSteps": [
+    {
+      ...
+      "Applications": [
+        {
+          ...
+          "Name": "yourappname",
+          ...
+        }
+      ]
+    }
+  ]
+}
+
+```
+
+This parameter is required. 
+
+- **"Path"** parameter
+
+In this parameter you provide a storage path to the folder of you application. You can specify a relative path. 
+
+```
+
+{
+  "BuildSteps": [
+    {
+      ...
+      "Applications": [
+        {
+          ...
+          "Path": "..\\SrcPath",
+          ...
+        }
+      ]
+    }
+  ]
+}
+
+```
+
+This parameter is required. 
+
+- **"Applications"** parameter
+
+In this parameter you provide an array of the appilications which application, site or virtual directory contains.
+
+```
+
+{
+  "BuildSteps": [
+    {
+      ...
+      "Applications": [
+        {
+          ...
+          "Applications": [
+            {...},
+            {...},
+            {
+              ...
+              "Applications": [
+              ]
+            }
+          ]
+          ...
+        }
+      ],
+      ...
+    }
+  ]
+}
+
+
+```
+
+This parameter is not required. 
+
+
+- **"AppPoolName"** parameter
+
+In this parameter you provide an application pool name which you want to use for an application. If an application pool with the provided name does not exists spublisher will create apppool with that name.
+
+```
+
+{
+  "BuildSteps": [
+    {
+      ...
+      "Applications": [
+        {
+          ...
+          "AppPoolName": "YourAppPoolName",
+          ...
+        }
+      ]
+    }
+  ]
+}
+
+```
+
+This parameter is not required. If you do not provide it for a root appilication "DefaultAppPool" will be used. If you don't provide it for a nested application site level application pool will be used.
+
+- **"ManagedRuntimeVersion"** parameter
+
+You should specify this parameter in case you want to deploy a .NET Framework asp.net application. Add "v4.0" or "v2.0" values to that parameter depending on .NET Framework version you want to use. 
+
+```
+
+{
+  "BuildSteps": [
+    {
+      ...
+      "Applications": [
+        {
+          ...
+          "ManagedRuntimeVersion": "v4.0",
+          ...
+        }
+      ]
+    }
+  ]
+}
+
+```
+
+This parameter is not required. In case you provide it AppPool with that version will be created and assigned to your application. Otherwise "No Managed Code" value will be used.
+
+- **"IsVirtualDirectory"** parameter
+
+You should specify this parameter in case you want to create a virtual directory.
+
+```
+
+{
+  "BuildSteps": [
+    {
+      ...
+      "Applications": [
+        {
+          ...
+          "IsVirtualDirectory": true,
+          ...
+        }
+      ]
+    }
+  ]
+}
+
+```
+
+This parameter is not required. By default the value is "false".
