@@ -11,7 +11,20 @@ In the previous tutorial we have deployed to localhost a simple static applicati
 * Add a javascript file to it with the name **_main.js_** and a content:
 
 ```
-alert("main.js loaded")
+setTimeout(function() {
+  alert("main.js loaded");
+},500);
+
+```
+### Update index.html
+
+* Go to _**C:\www**_ folder and update **_index.html_** with the content:
+```
+<head>
+<script type="text/javascript" src="scripts/main.js"></script>
+</head>
+<h2>This is an application deployed through Spublisher </h2>
+<img src="pictures/content.png">
 
 ```
 ### Update Configuration file
@@ -35,7 +48,8 @@ alert("main.js loaded")
              },
              {
                "Name": "scripts",
-               "Path": "..\\scripts"
+               "Path": "..\\scripts",
+	       "IsVirtualDirectory": true
              }
           ]
         }
@@ -44,3 +58,21 @@ alert("main.js loaded")
   ]
 }
 ```
+### Run configuration
+* Run cmd as administrator and execute the following commands:
+```
+cd C:\deployment
+spublisher
+
+```
+* Spublisher will succesfully execute configuration and log to console messages:
+
+![](https://pp.userapi.com/c851528/v851528503/8a4a4/26zGqCr-deo.jpg)
+
+* You can go now to the url http:\\localhost and check that image is loaded and the alert message has appeared:
+
+![](https://pp.userapi.com/c851528/v851528503/8a48b/DDDf3WUI26E.jpg)
+
+* In the IIS Manager the application and the virtual directory have appeared:
+
+![](https://pp.userapi.com/c851528/v851528503/8a492/nqzJqLqpAN4.jpg)
