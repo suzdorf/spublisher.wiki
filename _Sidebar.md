@@ -1,2 +1,2 @@
 ## Tutorials
-[Create site](https://github.com/suzdorf/spublisher/wiki/Create-site)
+[Deploy to IIS a simple site with static html page](https://github.com/suzdorf/spublisher/wiki/Deploy-a-simple-site-with-static-html-page)
