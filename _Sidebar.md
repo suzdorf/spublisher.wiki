@@ -1,3 +1,3 @@
-## Tutorials
-* [Deploy a simple site with some static html page](https://github.com/suzdorf/spublisher/wiki/Deploy-a-simple-site-with-some-static-html-page)
-* [Adding applications and virtual directories](https://github.com/suzdorf/spublisher/wiki/Adding-applications-and-virtual-directories)
+## Examples
+* [Deploy a simple site with a static html page](https://github.com/suzdorf/spublisher/wiki/Deploy-a-simple-site-with-a-static-html-page)
+* [Deploy a site with virtual directories and .NET application](https://github.com/suzdorf/spublisher/wiki/Deploy-a-site-with-virtual-directories-and-.NET-application)
