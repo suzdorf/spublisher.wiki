@@ -1,3 +1,4 @@
 ## Examples
 * [Deploy a simple site with a static html page](https://github.com/suzdorf/spublisher/wiki/Deploy-a-simple-site-with-a-static-html-page)
 * [Deploy a site with virtual directories and .NET application](https://github.com/suzdorf/spublisher/wiki/Deploy-a-site-with-virtual-directories-and-.NET-application)
+* [Create site with different bindings](https://github.com/suzdorf/spublisher/wiki/Create-site-with-different-bindings)
