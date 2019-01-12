@@ -8,3 +8,5 @@
 ### Database Management
 * [Create database](https://github.com/suzdorf/spublisher/wiki/Create-database)
 * [Create database and execute scripts for it](https://github.com/suzdorf/spublisher/wiki/Create-database-and-execute-scripts-for-it)
+* [Restore database](https://github.com/suzdorf/spublisher/wiki/Restore-database)
+
