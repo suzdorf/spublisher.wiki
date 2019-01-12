@@ -67,3 +67,6 @@ rootfolder/
 }
 ```
 ### Result of the deployment
+A site with two virtual dirctories and a .Net application have been created. Also AppPool with name "ApiAppPool" and CLR version "v4.0" added .
+
+![](https://pp.userapi.com/c851420/v851420595/8d00f/ySoGuQBa9eY.jpg)
