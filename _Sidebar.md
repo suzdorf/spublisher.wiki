@@ -1,5 +1,8 @@
 ## Examples
 
+### Command line
+* [Executing batch and powershell scripts](https://github.com/suzdorf/spublisher/wiki/Executing-batch-and-powershell-scripts)
+
 ### Internet Information Services (IIS)
 * [Deploy a simple site with a static html page](https://github.com/suzdorf/spublisher/wiki/Deploy-a-simple-site-with-a-static-html-page)
 * [Deploy a site with virtual directories and .NET application](https://github.com/suzdorf/spublisher/wiki/Deploy-a-site-with-virtual-directories-and-.NET-application)
