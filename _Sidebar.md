@@ -10,3 +10,6 @@
 * [Create database and execute scripts for it](https://github.com/suzdorf/spublisher/wiki/Create-database-and-execute-scripts-for-it)
 * [Restore database](https://github.com/suzdorf/spublisher/wiki/Restore-database)
 
+### Full deploy configuration examples
+* [Deploy a site with an Angular client, ASP.NET core server application and a PostgreSQL database](https://github.com/suzdorf/spublisher/wiki/Deploy-a-site-with-an-Angular-client,-ASP.NET-core-server-application-and-a-PostgreSQL-database)
+
