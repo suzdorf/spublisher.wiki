@@ -84,7 +84,7 @@ IIS management build step allows you to create an application tree in IIS. For m
 
 ### Sql build step
 
-For more information check the [description](https://github.com/suzdorf/spublisher/wiki/Sql-build-step). Examples are below.
+Sql build step allows you to create databases and run sql scripts. For more information check the [description](https://github.com/suzdorf/spublisher/wiki/Sql-build-step). Examples are below.
 
 * [Create database](https://github.com/suzdorf/spublisher/wiki/Create-database)
 * [Create database and execute scripts for it](https://github.com/suzdorf/spublisher/wiki/Create-database-and-execute-scripts-for-it)
