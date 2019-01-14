@@ -29,7 +29,7 @@ In the example below we will add a simple site :
 
 ### How to create an application pool?
 
-IIS build step does not allow to create an application pool without any purposes. The only way to create an application pool is too add _AppPoolName_ property to the _site_ or the _application_ property. In case application pool with that name does not exist it will be created during execution of the configuration. The modified example with creating of an application pool is below.
+IIS build step does not allow to create an application pool without any purposes. The only way to create an application pool is too add _AppPoolName_ property to the _site_ or the _application_. In case application pool with that name does not exist it will be created during execution of the configuration. The modified example with creating of an application pool is below.
 
 ```
 {
@@ -42,6 +42,35 @@ IIS build step does not allow to create an application pool without any purposes
           "Name": "site",
           "Path": "C:\\Dev\\sitesrc",
           "AppPoolName":"SiteAppPool"
+        }
+      ]
+    }
+  ]
+}
+
+```
+
+### How to add an application to the site?
+
+That is actually really easy to do. Site object contains an _Applications_ property with an array of object. Each object contains an information about separate application. Our example has been updated with one nested application.
+
+```
+{
+  "BuildSteps": [
+    {
+      "Name": "Create a simple site",
+      "Type": "iis",
+      "Sites": [
+        {
+          "Name": "site",
+          "Path": "C:\\Dev\\sitesrc",
+          "AppPoolName":"SiteAppPool",
+          "Applications": [
+             {
+                "Name": "api",
+                "Path": "C:\\Dev\\api"
+             }
+          ]
         }
       ]
     }
