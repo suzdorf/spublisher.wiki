@@ -57,7 +57,7 @@ Example:
 
 ```
 
-### How to execute configuration with a different name?
+### How to execute a configuration with a different name?
 
 1. Create a configuration file.
 2. Move it to the location you need and give it a name you want (eg. myconfiguration.json)
