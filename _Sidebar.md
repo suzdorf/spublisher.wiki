@@ -1,3 +1,7 @@
+## Build steps
+* [Command line](https://github.com/suzdorf/spublisher/wiki/Command-line-build-step)
+* [Internet Information Services (IIS)](https://github.com/suzdorf/spublisher/wiki/IIS-management-build-step)
+* [Database Management)](https://github.com/suzdorf/spublisher/wiki/Sql-build-step)
 ## Examples
 ### Command line
 * [Executing batch and powershell scripts](https://github.com/suzdorf/spublisher/wiki/Executing-batch-and-powershell-scripts)
