@@ -1,9 +1,58 @@
-### IIS management build step
+### Overview
 
-IIS management build step allows you to create an application tree in IIS. The configuration below would deploy a web site with two applications withing "FileServer" and "Api". And also two virutal directories within "FileServer".
+IIS management build step allows you to create an application tree in IIS. It is capable of:
+
+* Creating application pools
+* Creating sites, applications and virtual directories
+* Adding to the site _http_ and _https_ bindings
+
+In the example below we will add a simple site :
 
 ```
 
+{
+  "BuildSteps": [
+    {
+      "Name": "Create a simple site",
+      "Type": "iis",
+      "Sites": [
+        {
+          "Name": "site",
+          "Path": "C:\\Dev\\sitesrc"
+        }
+      ]
+    }
+  ]
+}
+
+```
+
+### How to create an application pool?
+
+IIS build step does not allow to create an application pool without any purposes. The only way to create an application pool is too add _AppPoolName_ property to the _site_ or the _application_ property. In case application pool with that name does not exist it will be created during execution of the configuration. The modified example with creating of an application pool is below.
+
+```
+{
+  "BuildSteps": [
+    {
+      "Name": "Create a simple site",
+      "Type": "iis",
+      "Sites": [
+        {
+          "Name": "site",
+          "Path": "C:\\Dev\\sitesrc",
+          "AppPoolName":"SiteAppPool"
+        }
+      ]
+    }
+  ]
+}
+
+```
+
+ The configuration below would deploy a web site with two applications withing "FileServer" and "Api". And also two virutal directories within "FileServer".
+
+```
 {
   "BuildSteps": [
     {
