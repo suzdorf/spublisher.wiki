@@ -78,59 +78,67 @@ That is actually really easy to do. Site object contains an _Applications_ prope
 }
 
 ```
+### Virtual directories?
 
- The configuration below would deploy a web site with two applications withing "FileServer" and "Api". And also two virutal directories within "FileServer".
+You can convert an application to virtual directory. To do this you have to add _IsVirtualDirectory_ property to application and set it to true. By default it is set to false.
+
+### OK, I can add any amount of applications and virtual directories to the site. That is fine. But what if I want to add another application or virtual directory to the application?
+
+And that is the problem which spublisher successfully solves. Application object has _Applications_ property. So, any application or virtual directory is able to contain any amount of other applications or virtual directories. Spublisher will create them recursively.
 
 ```
 {
   "BuildSteps": [
     {
-      "Name": "A Site with two applications within will be created",
+      "Name": "Create a simple site",
       "Type": "iis",
-      "Applications": [
+      "Sites": [
         {
           "Name": "site",
-          "Path": "C:\\sitesrc",
+          "Path": "C:\\Dev\\sitesrc",
+          "AppPoolName":"SiteAppPool",
           "Applications": [
-            {
-              "Name": "api",
-              "Path": "..\\ApiSrc"
-            },
-            {
-              "Name": "files",
-              "Path": "..\\FileServerSrc",
-              "Applications": [
-                {
-                  "Name": "images",
-                  "Path": "..\\ImagesFolder",
-                  "IsVirtualDirectory": true
-                },
-                {
-                  "Name": "videos",
-                  "Path": "..\\VideosFolder",
-                  "IsVirtualDirectory": true
-                }
-              ]
-            }
+             {
+                "Name": "api",
+                "Path": "C:\\Dev\\api",
+                "Applications": [
+                   {
+                      "Name": "v2",
+                      "Path": "C:\\Dev\\apiv2"
+                   }
+                ]
+             }
           ]
         }
       ]
     }
   ]
 }
-```
-
-Applications would be available by the urls:
 
 ```
 
-http:\\site
-http:\\site\api
-http:\\site\files
-http:\\site\files\images
-http:\\site\files\videos
+### I need to host my site via https!
 
-```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - **"Name"** parameter
 
 In this parameter you provide an application name which will be used as an application name and its url binding.
