@@ -68,13 +68,31 @@ Example:
 
 ```
 
-### Build Steps description
+### Command line build step
 
-* [Command line build step](https://github.com/suzdorf/spublisher/wiki/Command-line-build-step)
-* [IIS management build step](https://github.com/suzdorf/spublisher/wiki/IIS-management-build-step)
-* [Sql build step](https://github.com/suzdorf/spublisher/wiki/Sql-build-step)
+Command line build step allows you to execute command lines one by one in the command prompt. For more information check the [description](https://github.com/suzdorf/spublisher/wiki/Command-line-build-step). Examples are below.
 
-### Other Features
-- **Logs**
+* [Executing batch and powershell scripts](https://github.com/suzdorf/spublisher/wiki/Executing-batch-and-powershell-scripts)
+
+### IIS management build step
+
+IIS management build step allows you to create an application tree in IIS. For more information check the [description](https://github.com/suzdorf/spublisher/wiki/IIS-management-build-step). Examples are below.
+
+* [Deploy a simple site with a static html page](https://github.com/suzdorf/spublisher/wiki/Deploy-a-simple-site-with-a-static-html-page)
+* [Deploy a site with virtual directories and .NET application](https://github.com/suzdorf/spublisher/wiki/Deploy-a-site-with-virtual-directories-and-.NET-application)
+* [Create site with different bindings](https://github.com/suzdorf/spublisher/wiki/Create-site-with-different-bindings)
+
+### Sql build step
+
+For more information check the [description](https://github.com/suzdorf/spublisher/wiki/Sql-build-step). Examples are below.
+
+* [Create database](https://github.com/suzdorf/spublisher/wiki/Create-database)
+* [Create database and execute scripts for it](https://github.com/suzdorf/spublisher/wiki/Create-database-and-execute-scripts-for-it)
+* [Restore database](https://github.com/suzdorf/spublisher/wiki/Restore-database)
+
+### Full deploy configuration examples
+* [Deploy a site with an Angular client, ASP.NET core server application and a PostgreSQL database](https://github.com/suzdorf/spublisher/wiki/Deploy-a-site-with-an-Angular-client,-ASP.NET-core-server-application-and-a-PostgreSQL-database)
+
+### How to get the information about the errors occured during execution?
 
 Additional information about the exceptions happenning during the exution of the spublisher is written to the _logs.txt_ file which is situated in _%USERPROFILE%\AppData\Local\spublisher\logs_ folder.
