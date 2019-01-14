@@ -1,6 +1,8 @@
-### Command line build step
- 
-Command line build step allows you to execute command lines one by one in the command prompt. If one line is succeeds another will be executed.
+### Overview
+
+Command line build step allows you to execute command lines one by one in the command prompt. If one line executed successfully another one will be executed.
+
+All the console output received from the command line execution will be logged to the console.
  
 In the example below we build a dotnet core application in the specific folder:
 ```
@@ -18,12 +20,43 @@ In the example below we build a dotnet core application in the specific folder:
 }
 
 ```
-- **"RunAsAdministrator"** parameter
 
-If you want to run your command lines with administrator permissions you should add to your build step the following line:
+### "Commands"
+
+Command line build step object contains the  _Commands_ property. In that property there is an array of strings. Each string is a seperate command line. Spublisher will execute that commands one by one. If one of the commands returns unsuccessful result the execution of the configuration will end with the error.
 
 ```
-"RunAsAdministrator": true
+
+{
+  "BuildSteps": [
+    {
+      ...
+      "Type": "cmd",
+      "Commands": [],
+       ...
+    }
+  ]
+}
+
+```
+By default this parameter is an empty array.
+
+### "RunAsAdministrator"
+
+Command line build step object contains a _RunAsAdministrator_ property. If there are the commands which can be successfully executed only in case the command prompt has been run as administrator you can set this parameter to true. If a user decides to execute the configuration containing this step without administrator permissions he will get an error message asking him to run the command prompt as administrator.
+
+```
+
+{
+  "BuildSteps": [
+    {
+      ...
+      "Type": "cmd",
+      "RunAsAdministrator": true,
+       ...
+    }
+  ]
+}
 
 ```
 
