@@ -84,7 +84,7 @@ You can convert an application to virtual directory. To do this you have to add 
 
 ### OK, I can add any amount of applications and virtual directories to the site. That is fine. But what if I want to add another application or virtual directory to the application?
 
-And that is the problem which spublisher successfully solves. Application object has _Applications_ property. So, any application or virtual directory is able to contain any amount of other applications or virtual directories. Spublisher will create them recursively.
+And that is the problem which spublisher successfully solves. Application object has _Applications_ property. So, any application or virtual directory is able to contain any amount of other applications or virtual directories. Spublisher will create them recursively. In the configuration below we have added an application to the api application which is accesible at http://localhost/api/v2/.
 
 ```
 {
@@ -118,8 +118,42 @@ And that is the problem which spublisher successfully solves. Application object
 ```
 
 ### I need to host my site via https!
+Spublisher application allows to add different bindings to the site object. Site object has a property _Bindings_ with and an array of bining information. You may configure _IpAddress_, _HostName_, _Port_ and also add https binding by specifying a certificate thumbprint. The example "site" is updated to be accessed via http://site/ and https://site/.
 
+```
+{
+  "BuildSteps": [
+    {
+      "Name": "Create a simple site",
+      "Type": "iis"
+      "Sites": [
+        {
+          "Name": "site",
+          "Path": "C:\\Dev\\sitesrc",
+          "AppPoolName":"SiteAppPool",
+          "Bindings": [
+            { "HostName":"simplesite" },
+            { "HostName":"simplesite", "CertificateThumbprint":"cde470dac59b4fe89ad0f7ef3ecd3ecf9deb898d" }
+          ],
+          "Applications": [
+             {
+                "Name": "api",
+                "Path": "C:\\Dev\\api",
+                "Applications": [
+                   {
+                      "Name": "v2",
+                      "Path": "C:\\Dev\\apiv2"
+                   }
+                ]
+             }
+          ]
+        }
+      ]
+    }
+  ]
+}
 
+```
 
 
 
