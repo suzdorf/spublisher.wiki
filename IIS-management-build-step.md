@@ -1,6 +1,6 @@
 ### Overview
 
-IIS management build step allows you to create an application tree in IIS. It is capable of:
+IIS management build step allows you to create an application tree in IIS. This buildstep requires to run spublisher as administrator. It is capable of:
 
 * Creating application pools
 * Creating sites, applications and virtual directories
@@ -118,7 +118,7 @@ And that is the problem which spublisher successfully solves. Application object
 ```
 
 ### I need to host my site via https!
-Spublisher application allows to add different bindings to the site object. Site object has a property _Bindings_ with and an array of bining information. You may configure _IpAddress_, _HostName_, _Port_ and also add https binding by specifying a certificate thumbprint. The example "site" is updated to be accessed via http://site/ and https://site/.
+Spublisher application allows to add different bindings to the site object. Site object has a property _Bindings_ with an array of binding information. You may configure _IpAddress_, _HostName_, _Port_ and also add https binding by specifying a certificate thumbprint. The example "site" is updated to be accessed via http://site/ and https://site/.
 
 ```
 {
@@ -132,8 +132,8 @@ Spublisher application allows to add different bindings to the site object. Site
           "Path": "C:\\Dev\\sitesrc",
           "AppPoolName":"SiteAppPool",
           "Bindings": [
-            { "HostName":"simplesite" },
-            { "HostName":"simplesite", "CertificateThumbprint":"cde470dac59b4fe89ad0f7ef3ecd3ecf9deb898d" }
+            { "HostName":"site" },
+            { "HostName":"site", "CertificateThumbprint":"cde470dac59b4fe89ad0f7ef3ecd3ecf9deb898d" }
           ],
           "Applications": [
              {
@@ -154,6 +154,10 @@ Spublisher application allows to add different bindings to the site object. Site
 }
 
 ```
+### "Name"
+Both _Site_ and _Application_ obects contain this property. This property is required and is responsible for the actual name of the application, the site or the virtual directory. You can check that name in IIS Manager. Also this property is responsible for the url path of each application. So, in the examples above the url path for application with "api" name will be http://site/api.
+
+As for the site object this property reflects the url of the site only by default if _Bindings_ property is missing. Otherwise the url will be as it mentioned in bindings.
 
 
 
@@ -170,33 +174,7 @@ Spublisher application allows to add different bindings to the site object. Site
 
 
 
-
-
-
-- **"Name"** parameter
-
-In this parameter you provide an application name which will be used as an application name and its url binding.
-
-```
-
-{
-  "BuildSteps": [
-    {
-      ...
-      "Applications": [
-        {
-          ...
-          "Name": "yourappname",
-          ...
-        }
-      ]
-    }
-  ]
-}
-
-```
-
-This parameter is required. 
+ 
 
 - **"Path"** parameter
 
