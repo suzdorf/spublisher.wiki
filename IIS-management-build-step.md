@@ -78,11 +78,11 @@ That is actually really easy to do. Site object contains an _Applications_ prope
 }
 
 ```
-### Virtual directories?
+### How to add virtual directory?
 
-You can convert an application to virtual directory. To do this you have to add _IsVirtualDirectory_ property to application and set it to true. By default it is set to false.
+You can convert an application to avirtual directory. To do this you have to add _IsVirtualDirectory_ property to application and set it to true. By default it is set to false.
 
-### OK, I can add any amount of applications and virtual directories to the site. That is fine. But what if I want to add another application or virtual directory to the application?
+### How to add application inside another application or virtual directory? 
 
 And that is the problem which spublisher successfully solves. Application object has _Applications_ property. So, any application or virtual directory is able to contain any amount of other applications or virtual directories. Spublisher will create them recursively. In the configuration below we have added an application to the api application which is accesible at http://localhost/api/v2/.
 
@@ -117,7 +117,7 @@ And that is the problem which spublisher successfully solves. Application object
 
 ```
 
-### I need to host my site via https!
+### How to host a site via https?
 Spublisher application allows to add different bindings to the site object. Site object has a property _Bindings_ with an array of binding information. You may configure _IpAddress_, _HostName_, _Port_ and also add https binding by specifying a certificate thumbprint. The example "site" is updated to be accessed via http://site/ and https://site/.
 
 ```
@@ -154,6 +154,22 @@ Spublisher application allows to add different bindings to the site object. Site
 }
 
 ```
+
+Binding object parameters:
+
+**_"HostName"_**- is a string. Default value is empty.   
+**_"IpAddress"_** -is a string. Default value is "*".   
+**_"Port"_** - is a number. Default value is 80 for http and 443 for https   
+**_"CertificateThumbprint"_** - default value is null.    
+
+If you do not specify a _Bindings_ property default binding for the site will be:  
+ 
+**_"HostName"_** - your site name   
+**_"IpAddress"_** - "*"   
+**_"Port"_** - 80   
+
+For the first example on the page the site will be accesible at http://site/
+
 ### "Name"
 Both _Site_ and _Application_ obects contain this property. This property is required and is responsible for the actual name of the application, the site or the virtual directory. You can check that name in IIS Manager. Also this property is responsible for the url path of each application. So, in the examples above the url path for application with "api" name will be http://site/api.
 
