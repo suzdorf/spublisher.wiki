@@ -76,147 +76,33 @@ In the example below we create a database with the name "test" and run "script.s
 
 ```
 
-- **"ConnectionString"** parameter
+### How to specify a database server type? 
+By default server type is set to MS SQL Server. If you want to use another you should provide in the buidl step object a _ServerType_ property which can have the following values:
 
-In this parameter you provide a connection string to the database.
+- **mssql** - MS SQL Server
+- **mysql** - My SQL
+- **postgre** - PostgreSQL
+
+### How to restore a database from the backup file?
+Currently the restoring database feature is available only for MSSQL Server and does not provide any restore options. If you need some restoring options the suggestion is to create a custom SQL script for restoring. As for other database types the suggestion is to restore database through the command prompt. 
+
+To restore database for MS SQL Server you have to add a _BackupPath_ property with the realtive or an absolute path to the backup file. Database restoration example below:
 
 ```
-
 {
   "BuildSteps": [
     {
-      ...
+      "Name": "Executing sql scripts",
+      "Type": "sql",
       "ConnectionString": "Server=(local);Integrated Security=SSPI;",
-      ...
-    }
-  ]
-}
-
-```
-
-This parameter is required. 
-
-- **"Databases"** parameter
-
-In this parameter you add an array of objects which contain an instructions for creating database and running the scripts for it.
-
-```
-
-{
-  "BuildSteps": [
-    {
-      ...
-      "Databases": [{...}, {...}, ...],
-      ...
-    }
-  ]
-}
-
-```
-This parameter is not required.
-
-- **"DatabaseName"** parameter
-
-In this parameter you provide a database name which you want to create in case it does not exist. The scripts in that database object will be executed for that database.
-
-```
-
-{
-  "BuildSteps": [
-    {
-      ...
       "Databases": [
         {
-          "DatabaseName": "somedatabase",
-           ...
-          ] 
-        },
-      ...
-    }
-  ]
-}
-
-```
-
-This parameter is not required. In case it is null or empty the scripts will be executed for the "master" database.
-
-- **"Scripts"** parameter
-
-In this parameter you add an array of objects which contain a list of scripts to be executed.
-
-```
-
-{
-  "Scripts": [
-    {
-      ...
-      "Databases": [
-        {
-          ...
-          "Scripts": [
-            { ... },
-            { ... }
-          ] 
-        }
-      ],
-      ...
-    }
-  ]
-}
-
-```
-This parameter is not required.
-
-- **"Path"** parameter
-
-In this parameter you provide a relative or an absolute path to the script or to the scripts folder.
-
-```
-
-{
-  "BuildSteps": [
-    {
-      ...
-      "Databases": [
-        {
-          ...
-          "Scripts": [
-            { "Path": "\\src\\script.sql" }
-          ] 
+          "DatabaseName": "test",
+          "BackupPath": "..\\test.bak"
         }
       ]
-      ...
     }
   ]
 }
 
 ```
-
-This parameter is required. 
-
-- **"IsFolder"** parameter
-
-If this parameter is true the "Path" value will be considered as the path to the folder. The scripts from that folder will be run in alphabetical order
-
-```
-
-{
-  "BuildSteps": [
-    {
-      ...
-      "Databases": [
-        {
-          ...
-          "Scripts": [
-            { "Path": "\\src\\scripts", "IsFolder":  true }
-          ] 
-        }
-      ]
-      ...
-    }
-  ]
-}
-
-```
-
-This parameter is not required. By default it is false.
