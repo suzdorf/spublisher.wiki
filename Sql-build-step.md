@@ -106,3 +106,21 @@ To restore database for MS SQL Server you have to add a _BackupPath_ property wi
 }
 
 ```
+
+### Scripts hashing feature
+
+This feature is designed for the type of configurations where you want to update already exisitng database. It allows a user to run only those scripts which have not been executed  for a specific database yet. That is achieved by saving script file sha256 hash number to the certain table in the database.
+
+The algorithm of this feature is the following.
+
+1. Some configuration contains an array of scripts which should be executed for some database.
+2. For the first time when you execute that configuration the table with the name **spublisherhashinfo** will be created in the database.
+3. Then each script file will be executed and the hash of it will be saved in the **spublisherhashinfo** table.
+4. For the next time you run that configuration none of the scripts which hash is already in the **spublisherhashinfo** table will be executed.
+5. The scripts which hash is not presented in the database will be executed and their hash will be saved.
+
+### How to disable hashing feature?
+
+To disable a hashing feature you should add _HashingEnabled_ property set to false to _Configuration_, _Build Step_ or _Database_ object. By default this property is set to true
+
+
