@@ -1,8 +1,58 @@
-### Sql build step
+### Overview
+Sql build step allows you to create databases and run sql scripts. It provides a possibility to interact with MS Sql Server, My Sql and PostgreSQL databases. Sql build step has a _Databases_ property. That property contains an array of _Database_ objects. Each Database object contains an info about:   
+- a database which should be created
+- about the scripts which should be executed
 
-Sql build step allows you to create databases and run sql scripts.
+### How to create a database?
+To do this you have to add a connection string of your database server and provide a database name as in the example below.
 
-In the example below we create the database with the name "test and run "script.sql" and  scripts from folder "scripts" for that database:
+```
+{
+  "BuildSteps": [
+    {
+      "Name": "Executing sql scripts",
+      "Type": "sql",
+      "ConnectionString": "Server=(local);Integrated Security=SSPI;",
+      "Databases": [
+        {
+          "DatabaseName": "test"
+        }
+      ]
+    }
+  ]
+}
+
+```
+### How to execute a script?
+
+To execute scripts there is a special _Scripts_ property which contains an array of paths to the scripts or to the folders with scripts. The scripts will be executed one by one. The _Path_ property should contain an absolute or the relative path.
+
+ In the example below a script with _script.sql_ name will be executed:
+
+```
+{
+  "BuildSteps": [
+    {
+      "Name": "Executing sql scripts",
+      "Type": "sql",
+      "ConnectionString": "Server=(local);Integrated Security=SSPI;",
+      "Databases": [
+        {
+          "Scripts": [
+            { "Path": "\\src\\script.sql" }
+          ] 
+        }
+      ]
+    }
+  ]
+}
+
+```
+If you want to specify a database for which you want to execute scripts you should provide a _DatabaseName_ property in the _Database_ object.
+
+If you want to specify a folder with scripts you should add _IsFolder_ parameter with _true_ value. The scripts from that folder will be executed in the alphabetical order.
+
+In the example below we create a database with the name "test" and run "script.sql" and  scripts from folder "scripts" for that database:
 
 ```
 {
