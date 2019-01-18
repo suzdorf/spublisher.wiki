@@ -1,16 +1,3 @@
-### What is spublisher? 
-
-Spublisher is a user-friendly deployment configuration running tool for developers and DevOps engineers who want to automate their development lifecicle.
-
-### What can you do with spublisher? 
-Spublisher can run configurations written in the Json format which allow you to perform in some order the following operations:
-
-* Run commands from the command line
-* Deploy applications to Internet Information Services (IIS)
-* Create databases
-* Execute sql scripts
-* Restore backup files
-
 ### Terminology
 
 * **Configuration** - a combination of settings defining the build process. Configurations are stored in the specific build configuration files. Configuration contains build steps which are executed by spublisher application in the particular order.
